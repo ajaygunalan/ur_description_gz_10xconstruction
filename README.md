@@ -105,3 +105,40 @@ Example using MoveIt with simulated robot:
 ```
 ros2 launch ur_simulation_gz ur_sim_moveit.launch.py
 ```
+
+## Elevator Joint Control
+
+The robot is mounted on a vertical prismatic joint (elevator) that moves along the Z-axis from 0.0 to 1.0 meters.
+
+### Move elevator to specific heights:
+
+```bash
+# Move to 0.5m (halfway up)
+ros2 topic pub --once /scaled_joint_trajectory_controller/joint_trajectory trajectory_msgs/msg/JointTrajectory "{
+  joint_names: ['elevator_joint', 'shoulder_pan_joint', 'shoulder_lift_joint', 'elbow_joint', 'wrist_1_joint', 'wrist_2_joint', 'wrist_3_joint'],
+  points: [{
+    positions: [0.5, 0.0, -1.57, 0.0, -1.57, 0.0, 0.0],
+    time_from_start: {sec: 2, nanosec: 0}
+  }]
+}"
+
+# Move to 1.0m (top)
+ros2 topic pub --once /scaled_joint_trajectory_controller/joint_trajectory trajectory_msgs/msg/JointTrajectory "{
+  joint_names: ['elevator_joint', 'shoulder_pan_joint', 'shoulder_lift_joint', 'elbow_joint', 'wrist_1_joint', 'wrist_2_joint', 'wrist_3_joint'],
+  points: [{
+    positions: [1.0, 0.0, -1.57, 0.0, -1.57, 0.0, 0.0],
+    time_from_start: {sec: 2, nanosec: 0}
+  }]
+}"
+
+# Move to 0.0m (bottom)
+ros2 topic pub --once /scaled_joint_trajectory_controller/joint_trajectory trajectory_msgs/msg/JointTrajectory "{
+  joint_names: ['elevator_joint', 'shoulder_pan_joint', 'shoulder_lift_joint', 'elbow_joint', 'wrist_1_joint', 'wrist_2_joint', 'wrist_3_joint'],
+  points: [{
+    positions: [0.0, 0.0, -1.57, 0.0, -1.57, 0.0, 0.0],
+    time_from_start: {sec: 2, nanosec: 0}
+  }]
+}"
+```
+
+**Note:** First position value controls elevator height (0.0-1.0m), followed by the 6 UR joint positions.
