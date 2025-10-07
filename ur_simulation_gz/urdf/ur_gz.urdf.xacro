@@ -58,7 +58,7 @@
     <visual>
       <origin xyz="0 0 -0.025" rpy="0 0 0"/>
       <geometry>
-        <box size="0.5 0.5 0.05"/>
+        <box size="0.2 0.2 0.05"/>
       </geometry>
       <material name="platform_gray">
         <color rgba="0.5 0.5 0.5 1.0"/>
@@ -67,7 +67,7 @@
     <collision>
       <origin xyz="0 0 -0.025" rpy="0 0 0"/>
       <geometry>
-        <box size="0.5 0.5 0.05"/>
+        <box size="0.2 0.2 0.05"/>
       </geometry>
     </collision>
     <inertial>
